@@ -25,7 +25,7 @@
             var detail = banner.querySelector('.aca-promo__detail');
             if (badge) badge.textContent = ar(pricing.promo.percent) + '٪';
             if (strong) strong.textContent = 'خصم ' + ar(pricing.promo.percent) + '٪ ' + pricing.promo.label;
-            if (detail) detail.textContent = 'العرض لحد ' + (pricing.promo.untilLabel || pricing.promo.until) + '، ومش بيتجمع مع خصم الإحالة.';
+            if (detail) detail.textContent = 'ومش بيتجمع مع خصم الإحالة.';
         }
     });
 
