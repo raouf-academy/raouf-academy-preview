@@ -24,8 +24,8 @@
             var strong = banner.querySelector('.aca-promo__body strong');
             var detail = banner.querySelector('.aca-promo__detail');
             if (badge) badge.textContent = ar(pricing.promo.percent) + '٪';
-            if (strong) strong.textContent = pricing.promo.label + ': خصم ' + ar(pricing.promo.percent) + '٪ على سعر الحصة';
-            if (detail) detail.textContent = 'العرض لحد ' + (pricing.promo.untilLabel || pricing.promo.until) + '. الخصم مش بيتجمع مع خصم الإحالة، وبنحسب الأعلى لصالحك.';
+            if (strong) strong.textContent = 'خصم ' + ar(pricing.promo.percent) + '٪ ' + pricing.promo.label;
+            if (detail) detail.textContent = 'العرض لحد ' + (pricing.promo.untilLabel || pricing.promo.until) + '، ومش بيتجمع مع خصم الإحالة.';
         }
     });
 
