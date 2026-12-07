@@ -16,6 +16,29 @@
         return Date.now() <= until.getTime();
     }
 
+    /* ---- الحساب المشترك: الحاسبة وصفحة الحجز بيستخدموا نفس المعادلة ---- */
+    function money(v) { return ar(v) + ' ' + pricing.currency; }
+
+    function quote(stage, sessions, minutes, friends) {
+        var sessionExact = stage.rate * minutes / 60;
+        var perMonth = sessions * pricing.weeksPerMonth;
+        var gross = Math.round(sessionExact * perMonth);
+        var referral = friends >= 3 ? 20 : friends >= 1 ? 10 : 0;
+        var promo = promoActive() ? pricing.promo.percent : 0;
+        var percent = Math.max(referral, promo);
+        var discount = Math.round(gross * percent / 100);
+        return {
+            session: Math.round(sessionExact * 10) / 10,
+            perMonth: perMonth,
+            gross: gross,
+            percent: percent,
+            discount: discount,
+            total: gross - discount,
+            discountLabel: percent === 0 ? 'بدون خصم'
+                : (referral >= promo ? 'خصم الإحالة ' + ar(percent) + '٪' : 'خصم العام الجديد ' + ar(percent) + '٪')
+        };
+    }
+
     /* ---- banners that expire on their own ---- */
     [].slice.call(document.querySelectorAll('[data-promo]')).forEach(function (banner) {
         if (!promoActive()) { banner.parentNode && banner.parentNode.removeChild(banner); return; }
@@ -161,31 +184,23 @@
 
         function render() {
             var stage = pricing.stages.filter(function (s) { return s.id === state.stage; })[0] || pricing.stages[0];
-            var sessionPrice = Math.round(stage.rate * state.minutes / 60);
-            var perMonth = state.sessions * pricing.weeksPerMonth;
-            var gross = sessionPrice * perMonth;
-            var referral = state.friends >= 3 ? 20 : state.friends >= 1 ? 10 : 0;
-            var promo = promoActive() ? pricing.promo.percent : 0;
-            var percent = Math.max(referral, promo);
-            var discount = Math.round(gross * percent / 100);
-            var total = gross - discount;
-            var discountLabel = percent === 0 ? 'بدون خصم'
-                : (referral >= promo ? 'خصم الإحالة ' + ar(percent) + '٪' : 'خصم العام الجديد ' + ar(percent) + '٪');
+            var q = quote(stage, state.sessions, state.minutes, state.friends);
 
-            if (out('session')) out('session').textContent = ar(sessionPrice) + ' ' + pricing.currency;
-            if (out('gross')) out('gross').textContent = ar(gross) + ' ' + pricing.currency;
-            if (out('discount')) out('discount').textContent = '− ' + ar(discount) + ' ' + pricing.currency;
-            if (out('total')) out('total').textContent = ar(total) + ' ' + pricing.currency;
-            if (label('perMonth')) label('perMonth').textContent = ar(perMonth) + ' حصص في الشهر';
-            if (label('discount')) label('discount').textContent = discountLabel;
+            if (out('session')) out('session').textContent = money(q.session);
+            if (out('gross')) out('gross').textContent = money(q.gross);
+            if (out('discount')) out('discount').textContent = '− ' + money(q.discount);
+            if (out('total')) out('total').textContent = money(q.total);
+            if (label('perMonth')) label('perMonth').textContent = ar(q.perMonth) + ' حصص في الشهر';
+            if (label('discount')) label('discount').textContent = q.discountLabel;
 
             var row = calc.querySelector('[data-out-row="discount"]');
-            if (row) row.classList.toggle('is-on', percent > 0);
+            if (row) row.classList.toggle('is-on', q.percent > 0);
 
             var book = calc.querySelector('[data-calc-book]');
             if (book) {
                 book.href = 'book.html?stage=' + encodeURIComponent(state.stage) +
-                    '&sessions=' + state.sessions + '&minutes=' + state.minutes + '&total=' + total;
+                    '&sessions=' + state.sessions + '&minutes=' + state.minutes +
+                    '&friends=' + state.friends + '&total=' + q.total;
             }
 
             var note = calc.querySelector('.aca-calc__note');
@@ -226,14 +241,22 @@
         var bookStage = ((pricing && pricing.stages) || []).filter(function (s) { return s.id === query.stage; })[0];
         var bookSessions = parseInt(query.sessions, 10);
         var bookMinutes = parseInt(query.minutes, 10);
-        var bookTotal = parseInt(query.total, 10);
-        if (bookStage && bookSessions > 0 && bookMinutes > 0 && bookTotal > 0) {
+        var bookFriends = parseInt(query.friends, 10) || 0;
+        // الإجمالي بيتحسب هنا من نفس معادلة الحاسبة، مش بيتاخد من اللينك، عشان محدش يقدر يكتب رقم بإيده.
+        var bookQuote = (bookStage && bookSessions > 0 && bookMinutes > 0)
+            ? quote(bookStage, bookSessions, bookMinutes, bookFriends) : null;
+        var bookTotal = bookQuote ? bookQuote.total : 0;
+        if (bookQuote && bookTotal > 0) {
             var bookRows = [
                 ['المرحلة', bookStage.name],
                 ['عدد الحصص في الأسبوع', ar(bookSessions) + ' حصص'],
-                ['مدة الحصة', ar(bookMinutes) + ' دقيقة'],
-                ['الإجمالي الشهري', ar(bookTotal) + ' ' + pricing.currency]
+                ['مدة الحصة', ar(bookMinutes) + ' دقيقة']
             ];
+            if (bookQuote.percent > 0) {
+                bookRows.push(['الإجمالي قبل الخصم', money(bookQuote.gross)]);
+                bookRows.push([bookQuote.discountLabel, '− ' + money(bookQuote.discount)]);
+            }
+            bookRows.push(['الإجمالي الشهري', money(bookTotal)]);
             var bookList = summary.querySelector('[data-book-list]');
             if (bookList) {
                 bookList.innerHTML = bookRows.map(function (row) {
