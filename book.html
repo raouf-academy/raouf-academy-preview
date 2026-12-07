@@ -1393,10 +1393,10 @@ html:root, body, #root, .file-card {
 
 /* ---------------- new year promo banner ---------------- */
 .aca-promo { display: flex; align-items: center; gap: 12px; margin: 16px 0 4px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(135deg, #0a1c40, #1b3a72 70%, #234a86); color: #f7f3e6; border: 1px solid rgba(212, 175, 55, 0.55); box-shadow: 0 12px 28px rgba(10, 28, 64, 0.18); }
-.aca-promo__badge { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, var(--aca-gold-light), var(--aca-gold)); color: #2a2000; font-size: 17px; font-weight: 700; animation: acaPromoPulse 3.2s ease-in-out infinite; }
+.aca-promo__badge { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--aca-gold-light), var(--aca-gold)); color: #241c00; font-size: 19px; font-weight: 700; letter-spacing: .04em; font-variant-numeric: tabular-nums; animation: acaPromoPulse 3.2s ease-in-out infinite; }
 @keyframes acaPromoPulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
 .aca-promo__body { display: grid; gap: 3px; }
-.aca-promo__body strong { font-size: 15px; line-height: 1.5; }
+.aca-promo__body strong { font-size: 16px; line-height: 1.5; }
 .aca-promo__detail { font-size: 12.5px; line-height: 1.7; color: rgba(247, 243, 230, 0.82); }
 body.is-leaving { opacity: 0; transition: opacity .15s ease; }
 @media (prefers-reduced-motion: reduce) { .aca-promo__badge { animation: none; } body.is-leaving { transition: none; } }
