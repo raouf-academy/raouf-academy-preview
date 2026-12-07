@@ -182,6 +182,12 @@
             var row = calc.querySelector('[data-out-row="discount"]');
             if (row) row.classList.toggle('is-on', percent > 0);
 
+            var book = calc.querySelector('[data-calc-book]');
+            if (book) {
+                book.href = 'book.html?stage=' + encodeURIComponent(state.stage) +
+                    '&sessions=' + state.sessions + '&minutes=' + state.minutes + '&total=' + total;
+            }
+
             var note = calc.querySelector('.aca-calc__note');
             if (note) {
                 note.textContent = 'الحساب على ' + ar(pricing.weeksPerMonth) + ' أسابيع في الشهر، والسعر يزيد أو يقل حسب مدة الحصة. ' +
@@ -206,6 +212,46 @@
             });
         });
         render();
+    }
+
+    /* ---- booking page: show the choice that came from the calculator ---- */
+    var summary = document.querySelector('[data-book-summary]');
+    if (summary) {
+        var query = {};
+        location.search.replace(/^\?/, '').split('&').forEach(function (pair) {
+            if (!pair) return;
+            var kv = pair.split('=');
+            query[decodeURIComponent(kv[0])] = decodeURIComponent((kv[1] || '').replace(/\+/g, ' '));
+        });
+        var bookStage = ((pricing && pricing.stages) || []).filter(function (s) { return s.id === query.stage; })[0];
+        var bookSessions = parseInt(query.sessions, 10);
+        var bookMinutes = parseInt(query.minutes, 10);
+        var bookTotal = parseInt(query.total, 10);
+        if (bookStage && bookSessions > 0 && bookMinutes > 0 && bookTotal > 0) {
+            var bookRows = [
+                ['المرحلة', bookStage.name],
+                ['عدد الحصص في الأسبوع', ar(bookSessions) + ' حصص'],
+                ['مدة الحصة', ar(bookMinutes) + ' دقيقة'],
+                ['الإجمالي الشهري', ar(bookTotal) + ' ' + pricing.currency]
+            ];
+            var bookList = summary.querySelector('[data-book-list]');
+            if (bookList) {
+                bookList.innerHTML = bookRows.map(function (row) {
+                    return '<li><span>' + row[0] + '</span><b>' + row[1] + '</b></li>';
+                }).join('');
+            }
+            summary.hidden = false;
+            var bookMsg = 'السلام عليكم، أرغب في حجز حصة في أكاديمية الرؤوف.\n'
+                + 'المرحلة: ' + bookStage.name + '\n'
+                + 'عدد الحصص: ' + ar(bookSessions) + ' في الأسبوع\n'
+                + 'مدة الحصة: ' + ar(bookMinutes) + ' دقيقة\n'
+                + 'الإجمالي الشهري: ' + ar(bookTotal) + ' ' + pricing.currency + '\n'
+                + 'أرغب في تأكيد الحجز.';
+            [].slice.call(document.querySelectorAll('[data-book-wa]')).forEach(function (link) {
+                var match = (link.getAttribute('href') || '').match(/wa\.me\/(\d+)/);
+                if (match) link.href = 'https://wa.me/' + match[1] + '?text=' + encodeURIComponent(bookMsg);
+            });
+        }
     }
 
     /* ---- soft page transitions between pages ---- */
