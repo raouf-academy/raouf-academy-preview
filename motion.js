@@ -306,12 +306,17 @@
         });
     }
 
-    /* ---- share your opinion: no backend, the message opens in WhatsApp ---- */
+    /* ---- share your opinion: posts to the form relay, confirms inline ---- */
     [].slice.call(document.querySelectorAll('[data-review]')).forEach(function (form) {
         var stars = [].slice.call(form.querySelectorAll('[data-rate]'));
         var field = form.querySelector('#rv-text');
         var nameField = form.querySelector('#rv-name');
+        var stageField = form.querySelector('#rv-stage');
+        var ratingField = form.querySelector('[data-rating-field]');
         var sent = form.querySelector('[data-review-sent]');
+        var err = form.querySelector('[data-review-err]');
+        var btn = form.querySelector('[type=submit]');
+        var label = btn ? btn.textContent : '';
         var rating = 0;
         function paint(v) {
             stars.forEach(function (s, i) {
@@ -326,17 +331,55 @@
                 paint(rating);
             });
         });
+        function reset() {
+            form.removeAttribute('data-busy');
+            if (btn) btn.textContent = label;
+        }
         form.addEventListener('submit', function (e) {
-            e.preventDefault();
             var text = (field && field.value ? field.value : '').trim();
-            if (text.length < 5) { if (field) { field.focus(); field.reportValidity(); } return; }
-            var lines = ['رأي من زائر موقع أكاديمية الرؤوف'];
-            var nm = (nameField && nameField.value ? nameField.value : '').trim();
-            if (nm) lines.push('الاسم: ' + nm);
-            if (rating) lines.push('التقييم: ' + '★'.repeat(rating) + '☆'.repeat(5 - rating) + ' (' + ar(rating) + ' من ٥)');
-            lines.push('الرأي: ' + text);
-            window.open('https://wa.me/201035488021?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
-            if (sent) sent.classList.add('is-on');
+            if (text.length < 5) {
+                e.preventDefault();
+                if (field) field.focus();
+                return;
+            }
+            if (ratingField) ratingField.value = rating ? ar(rating) + ' من ٥' : '';
+            var ajax = form.getAttribute('data-ajax');
+            if (!ajax || !window.fetch) return;
+            e.preventDefault();
+            if (err) err.classList.remove('is-on');
+            form.setAttribute('data-busy', '1');
+            if (btn) btn.textContent = 'بنبعت…';
+            fetch(ajax, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    name: (nameField && nameField.value || '').trim(),
+                    stage: (stageField && stageField.value || ''),
+                    rating: ratingField ? ratingField.value : '',
+                    text: text,
+                    _subject: 'رأي جديد من زائر موقع أكاديمية الرؤوف'
+                })
+            }).then(function (r) { return r.json(); }).then(function (res) {
+                reset();
+                if (!res || String(res.success) !== 'true') throw new Error('rejected');
+                form.reset();
+                rating = 0;
+                paint(0);
+                if (ratingField) ratingField.value = '';
+                if (sent) sent.classList.add('is-on');
+            }).catch(function () {
+                reset();
+                if (err) err.classList.add('is-on');
+            });
         });
     });
+
+    /* ---- coming back from a submission made without JavaScript ---- */
+    if (/[?&]sent=1/.test(window.location.search)) {
+        [].slice.call(document.querySelectorAll('[data-review-sent]')).forEach(function (el) {
+            el.classList.add('is-on');
+        });
+        var revBox = document.getElementById('reviews');
+        if (revBox && revBox.scrollIntoView) revBox.scrollIntoView({ block: 'center' });
+    }
 })();
