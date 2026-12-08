@@ -76,7 +76,7 @@
         var running = false;
         function step(now) {
             if (!started) started = now;
-            var p = Math.min(1, (now - started) / 900);
+            var p = Math.min(1, (now - started) / 1300);
             var eased = 1 - Math.pow(1 - p, 3);
             el.textContent = ar(Math.round(target * eased)) + suffix;
             if (p < 1) {
@@ -89,14 +89,14 @@
             if (running) return;
             running = true;
             requestAnimationFrame(step);
-            setTimeout(function () { el.textContent = ar(target) + suffix; }, 1400);
+            setTimeout(function () { el.textContent = ar(target) + suffix; }, 1500);
         }
         if ('IntersectionObserver' in window) {
             var cio = new IntersectionObserver(function (entries) {
                 entries.forEach(function (entry) {
                     if (entry.isIntersecting) { run(); cio.unobserve(entry.target); }
                 });
-            }, { threshold: 0.4 });
+            }, { threshold: 0.2 });
             cio.observe(el);
         } else {
             run();
