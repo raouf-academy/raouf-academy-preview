@@ -1289,28 +1289,48 @@ html[data-theme="dark"] .aca-rank__value { color: #eef2fb; }
 
 /* ================= visual pass: school items + stage illustrations ================= */
 
-/* ---- school items behind the light page sections (not inside the navy hero) ---- */
-.file-group.is-decor { position: relative; }
-.file-group.is-decor > *:not(.aca-secdecor) { position: relative; z-index: 1; }
-.aca-secdecor { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--aca-navy); opacity: .13; }
-.aca-secdecor__i { position: absolute; display: block; opacity: var(--o, .8); }
-.aca-secdecor__i svg { display: block; width: 100%; height: 100%; }
-.aca-secdecor__i--1 { width: 66px; height: 66px; top: 8%; inset-inline-end: 7%; animation: acaDecoIn .6s ease-out both, acaDecoA 12s ease-in-out 0s infinite; }
-.aca-secdecor__i--2 { width: 58px; height: 58px; bottom: 10%; inset-inline-end: 34%; animation: acaDecoIn .6s ease-out .08s both, acaDecoB 9s ease-in-out -3s infinite; }
-.aca-secdecor__i--3 { width: 62px; height: 62px; top: 44%; inset-inline-end: 2%; animation: acaDecoIn .6s ease-out .16s both, acaDecoC 11s ease-in-out -6s infinite; }
-@keyframes acaDecoIn { from { opacity: 0; transform: translateY(12px); } to { opacity: var(--o, .8); } }
+/* ---- school items in the navy hero (gold, faint) ---- */
+.aca-hero__decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--aca-gold-light); opacity: .25; }
+.aca-decor__i { position: absolute; display: block; opacity: var(--o, .85); }
+.aca-decor__i svg { display: block; width: 100%; height: 100%; }
+.aca-decor__i--1 { width: 74px; height: 74px; top: 4%; inset-inline-end: 7%; }
+.aca-decor__i--2 { width: 92px; height: 92px; top: 9%; inset-inline-end: 27%; }
+.aca-decor__i--3 { width: 82px; height: 82px; bottom: 5%; inset-inline-end: 5%; }
+.aca-decor__i--4 { width: 68px; height: 68px; bottom: 9%; inset-inline-end: 27%; }
+.aca-decor__i--5 { width: 86px; height: 86px; top: 2%; inset-inline-start: 33%; }
+.aca-decor__i--6 { width: 62px; height: 62px; bottom: 4%; inset-inline-end: 44%; }
+.aca-decor__i--7 { width: 58px; height: 58px; top: 47%; inset-inline-start: 1%; }
+.aca-decor__i--a { animation: acaDecoIn .6s ease-out both, acaDecoA 12s ease-in-out var(--d, 0s) infinite; }
+.aca-decor__i--b { animation: acaDecoIn .6s ease-out .08s both, acaDecoB 9s ease-in-out var(--d, -4s) infinite; }
+.aca-decor__i--c { animation: acaDecoIn .6s ease-out .16s both, acaDecoC 11s ease-in-out var(--d, -8s) infinite; }
+@media (max-width: 719px) {
+    .aca-hero__decor { opacity: .22; }
+    .aca-decor__i--4, .aca-decor__i--5, .aca-decor__i--6, .aca-decor__i--7 { display: none; }
+    .aca-decor__i--1 { width: 54px; height: 54px; top: 3%; inset-inline-end: 5%; }
+    .aca-decor__i--2 { width: 62px; height: 62px; top: 1%; inset-inline-start: 5%; }
+    .aca-decor__i--3 { width: 56px; height: 56px; top: 33%; inset-inline-end: 4%; }
+}
+
+/* ---- school items behind the whole page (light background) ---- */
+.file-card { position: relative; }
+.file-card > *:not(.aca-pagedecor):not(.aca-sticky) { position: relative; z-index: 1; }
+.aca-pagedecor { position: absolute; inset: 0; z-index: 0; pointer-events: none; color: var(--aca-navy); opacity: .25; }
+.aca-pagedecor__i { position: absolute; display: block; opacity: var(--o, .85); }
+.aca-pagedecor__i svg { display: block; width: 100%; height: 100%; }
+.aca-pagedecor__i--a { animation: acaDecoIn .6s ease-out both, acaDecoA 12s ease-in-out var(--d, 0s) infinite; }
+.aca-pagedecor__i--b { animation: acaDecoIn .6s ease-out .08s both, acaDecoB 9s ease-in-out var(--d, -4s) infinite; }
+.aca-pagedecor__i--c { animation: acaDecoIn .6s ease-out .16s both, acaDecoC 11s ease-in-out var(--d, -8s) infinite; }
+@keyframes acaDecoIn { from { opacity: 0; transform: translateY(12px); } to { opacity: var(--o, .85); } }
 @keyframes acaDecoA { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-9px, 12px, 0); } }
 @keyframes acaDecoB { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(11px, -8px, 0); } }
 @keyframes acaDecoC { 0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); } 50% { transform: translate3d(-6px, -10px, 0) rotate(2.5deg); } }
-html[data-theme="dark"] .aca-secdecor { color: var(--aca-gold-light); opacity: .1; }
+html[data-theme="dark"] .aca-pagedecor { color: var(--aca-gold-light); opacity: .2; }
 @media (max-width: 719px) {
-    .aca-secdecor { opacity: .1; }
-    .aca-secdecor__i--3 { display: none; }
-    .aca-secdecor__i--1 { width: 48px; height: 48px; top: 4%; }
-    .aca-secdecor__i--2 { width: 44px; height: 44px; bottom: 6%; inset-inline-end: 22%; }
+    .aca-pagedecor { opacity: .22; }
+    .aca-pagedecor__i:nth-child(n+6) { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-    .aca-secdecor__i { animation: none !important; opacity: var(--o, .8); }
+    .aca-decor__i, .aca-pagedecor__i { animation: none !important; opacity: var(--o, .85); }
 }
 
 /* ---- stage illustrations (subjects page) ---- */
