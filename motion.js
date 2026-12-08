@@ -306,16 +306,23 @@
         });
     }
 
-    /* ---- the wall of opinions: filled from reviews-data.json ---- */
+    /* ---- the wall of opinions: filled from reviews-data.json, newest first ---- */
     [].slice.call(document.querySelectorAll('[data-reviews-src]')).forEach(function (box) {
         var empty = box.querySelector('[data-reviews-empty]');
+        var limit = Number(box.getAttribute('data-reviews-limit')) || 0;
         fetch(box.getAttribute('data-reviews-src'), { cache: 'no-store' })
             .then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
             .then(function (data) {
                 var items = ((data && data.reviews) || []).filter(function (r) {
                     return r && r.approved && r.text;
                 });
+                items.sort(function (a, b) {
+                    return String(b.date || '').localeCompare(String(a.date || ''));
+                });
                 if (!items.length) return;
+                var more = document.querySelector('[data-reviews-more]');
+                if (more) more.style.display = '';
+                if (limit && items.length > limit) items = items.slice(0, limit);
                 var grid = document.createElement('div');
                 grid.className = 'aca-reviews' + (items.length < 3 ? ' aca-reviews--few' : '');
                 items.forEach(function (r) {
