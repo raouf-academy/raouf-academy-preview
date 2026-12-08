@@ -1291,16 +1291,17 @@ html[data-theme="dark"] .aca-rank__value { color: #eef2fb; }
 /* ================= visual pass: school items + stage illustrations ================= */
 
 /* ---- hero: floating school items behind the copy ---- */
-.aca-hero__decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--aca-gold-light); opacity: .18; }
+.aca-hero__decor { position: absolute; inset: 0; z-index: 1; pointer-events: none; color: var(--aca-gold-light); opacity: .22; }
 .aca-decor__i { position: absolute; display: block; opacity: var(--o, .85); }
 .aca-decor__i svg { display: block; width: 100%; height: 100%; }
-.aca-decor__i--1 { width: 74px; height: 74px; top: 7%; inset-inline-start: 5%; }
-.aca-decor__i--2 { width: 92px; height: 92px; bottom: 6%; inset-inline-start: 17%; }
-.aca-decor__i--3 { width: 82px; height: 82px; top: 11%; inset-inline-end: 7%; }
-.aca-decor__i--4 { width: 68px; height: 68px; bottom: 9%; inset-inline-end: 12%; }
-.aca-decor__i--5 { width: 86px; height: 86px; top: 46%; inset-inline-start: 1%; }
-.aca-decor__i--6 { width: 62px; height: 62px; bottom: 33%; inset-inline-end: 2%; }
-.aca-decor__i--7 { width: 58px; height: 58px; top: 28%; inset-inline-start: 32%; }
+/* كل العناصر في الأطراف: فوق الكارت وتحته، وبعضها خفيف ورا العنوان */
+.aca-decor__i--1 { width: 74px; height: 74px; top: 4%; inset-inline-end: 7%; }
+.aca-decor__i--2 { width: 92px; height: 92px; top: 9%; inset-inline-end: 27%; }
+.aca-decor__i--3 { width: 82px; height: 82px; bottom: 5%; inset-inline-end: 5%; }
+.aca-decor__i--4 { width: 68px; height: 68px; bottom: 9%; inset-inline-end: 27%; }
+.aca-decor__i--5 { width: 86px; height: 86px; top: 2%; inset-inline-start: 33%; }
+.aca-decor__i--6 { width: 62px; height: 62px; bottom: 4%; inset-inline-end: 44%; }
+.aca-decor__i--7 { width: 58px; height: 58px; top: 47%; inset-inline-start: 1%; }
 @keyframes acaDecoIn { from { opacity: 0; transform: translateY(12px); } to { opacity: var(--o, .85); } }
 @keyframes acaDecoA { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(-9px, 12px, 0); } }
 @keyframes acaDecoB { 0%, 100% { transform: translate3d(0, 0, 0); } 50% { transform: translate3d(11px, -8px, 0); } }
@@ -1311,18 +1312,18 @@ html[data-theme="dark"] .aca-rank__value { color: #eef2fb; }
 @media (max-width: 719px) {
     .aca-hero__decor { opacity: .14; }
     .aca-decor__i--4, .aca-decor__i--5, .aca-decor__i--6, .aca-decor__i--7 { display: none; }
-    .aca-decor__i--1 { width: 54px; height: 54px; top: 5%; inset-inline-start: 4%; }
-    .aca-decor__i--2 { width: 62px; height: 62px; bottom: 4%; inset-inline-start: 8%; }
-    .aca-decor__i--3 { width: 56px; height: 56px; top: 9%; inset-inline-end: 5%; }
+    .aca-decor__i--1 { width: 54px; height: 54px; top: 3%; inset-inline-end: 5%; }
+    .aca-decor__i--2 { width: 62px; height: 62px; top: 1%; inset-inline-start: 5%; }
+    .aca-decor__i--3 { width: 56px; height: 56px; top: 33%; inset-inline-end: 4%; }
 }
 @media (prefers-reduced-motion: reduce) {
     .aca-decor__i { animation: none !important; opacity: var(--o, .85); }
 }
 
 /* ---- stage illustrations (subjects page) ---- */
-.aca-stageart { display: flex; justify-content: center; margin: 2px 0 12px; }
-.aca-stageart svg { display: block; width: 100%; max-width: 190px; height: auto; }
-@media (min-width: 720px) { .aca-stageart { justify-content: flex-start; margin-inline-start: 4px; } }
+.aca-stageart { display: flex; align-items: center; justify-content: center; margin: 8px 0 12px; padding: 14px 16px; border-radius: 18px; background: linear-gradient(160deg, #fffdf5, var(--aca-cream)); border: 1px solid var(--aca-line); }
+.aca-stageart svg { display: block; width: 100%; max-width: 210px; height: auto; }
+html[data-theme="dark"] .aca-stageart { background: linear-gradient(160deg, #1a2740, #16233c); border-color: #2a3a58; }
 
 /* ---- small glyphs in chips and material rows ---- */
 .aca-chips li.is-link a { display: inline-flex; align-items: center; gap: 7px; }
