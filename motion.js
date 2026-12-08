@@ -305,4 +305,38 @@
             setTimeout(function () { window.location.href = href; }, 150);
         });
     }
+
+    /* ---- share your opinion: no backend, the message opens in WhatsApp ---- */
+    [].slice.call(document.querySelectorAll('[data-review]')).forEach(function (form) {
+        var stars = [].slice.call(form.querySelectorAll('[data-rate]'));
+        var field = form.querySelector('#rv-text');
+        var nameField = form.querySelector('#rv-name');
+        var sent = form.querySelector('[data-review-sent]');
+        var rating = 0;
+        function paint(v) {
+            stars.forEach(function (s, i) {
+                s.classList.toggle('is-on', i < v);
+                s.setAttribute('aria-pressed', i < v ? 'true' : 'false');
+            });
+        }
+        stars.forEach(function (s) {
+            s.addEventListener('click', function () {
+                var v = Number(s.getAttribute('data-rate')) || 0;
+                rating = (rating === v) ? 0 : v;
+                paint(rating);
+            });
+        });
+        form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var text = (field && field.value ? field.value : '').trim();
+            if (text.length < 5) { if (field) { field.focus(); field.reportValidity(); } return; }
+            var lines = ['رأي من زائر موقع أكاديمية الرؤوف'];
+            var nm = (nameField && nameField.value ? nameField.value : '').trim();
+            if (nm) lines.push('الاسم: ' + nm);
+            if (rating) lines.push('التقييم: ' + '★'.repeat(rating) + '☆'.repeat(5 - rating) + ' (' + ar(rating) + ' من ٥)');
+            lines.push('الرأي: ' + text);
+            window.open('https://wa.me/201035488021?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+            if (sent) sent.classList.add('is-on');
+        });
+    });
 })();
