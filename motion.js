@@ -306,6 +306,62 @@
         });
     }
 
+    /* ---- the wall of opinions: filled from reviews-data.json ---- */
+    [].slice.call(document.querySelectorAll('[data-reviews-src]')).forEach(function (box) {
+        var empty = box.querySelector('[data-reviews-empty]');
+        fetch(box.getAttribute('data-reviews-src'), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.json() : { reviews: [] }; })
+            .then(function (data) {
+                var items = ((data && data.reviews) || []).filter(function (r) {
+                    return r && r.approved && r.text;
+                });
+                if (!items.length) return;
+                var grid = document.createElement('div');
+                grid.className = 'aca-reviews' + (items.length < 3 ? ' aca-reviews--few' : '');
+                items.forEach(function (r) {
+                    var card = document.createElement('article');
+                    card.className = 'aca-review-card';
+                    var q = document.createElement('span');
+                    q.className = 'aca-review-card__quote';
+                    q.setAttribute('aria-hidden', 'true');
+                    q.textContent = '\u201d';
+                    var p = document.createElement('p');
+                    p.textContent = r.text;
+                    card.appendChild(q);
+                    card.appendChild(p);
+                    var n = Math.max(0, Math.min(5, Number(r.rating) || 0));
+                    if (n) {
+                        var st = document.createElement('span');
+                        st.className = 'aca-review-card__stars';
+                        st.setAttribute('aria-label', ar(n) + ' من ٥');
+                        st.textContent = new Array(n + 1).join('★') + new Array(5 - n + 1).join('☆');
+                        card.appendChild(st);
+                    }
+                    var foot = document.createElement('footer');
+                    var strong = document.createElement('strong');
+                    strong.textContent = r.name || 'زائر';
+                    foot.appendChild(strong);
+                    var meta = [r.stage, r.subject].filter(Boolean).join(' · ');
+                    if (meta) {
+                        var sp = document.createElement('span');
+                        sp.textContent = meta;
+                        foot.appendChild(sp);
+                    }
+                    card.appendChild(foot);
+                    grid.appendChild(card);
+                });
+                if (items.some(function (r) { return r.sample; })) {
+                    var tag = document.createElement('p');
+                    tag.className = 'aca-review-card__tag';
+                    tag.textContent = 'نص للعرض في المعاينة بس';
+                    box.appendChild(tag);
+                }
+                box.appendChild(grid);
+                if (empty) empty.style.display = 'none';
+            })
+            .catch(function () {});
+    });
+
     /* ---- share your opinion: posts to the form relay, confirms inline ---- */
     [].slice.call(document.querySelectorAll('[data-review]')).forEach(function (form) {
         var stars = [].slice.call(form.querySelectorAll('[data-rate]'));
